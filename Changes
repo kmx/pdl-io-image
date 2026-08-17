@@ -1,4 +1,4 @@
-Changes for PDL::IO::Image
+        - update doc-installing
 
 1.001   2017/07/11
         - new Alien::FreeImage 1.x
