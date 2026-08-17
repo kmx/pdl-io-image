@@ -17,18 +17,18 @@ WriteMakefile(
   ABSTRACT      => 'Load/save bitmap from/to PDL (via FreeImage library)',
   LICENSE       => 'perl',
   PREREQ_PM     => {
-        'PDL' => '2.006',
+        'PDL' => '2.105',
         'Alien::FreeImage' => '0.011',
   },
   BUILD_REQUIRES => {
-        'PDL' => '2.006',
+        'PDL' => '2.105',
         'Alien::FreeImage' => '1.000',
         'Test::Number::Delta' => '1.06',
         'Test::More' => 0,
         'File::Temp' => 0,
   },
   CONFIGURE_REQUIRES => {
-        'PDL' => '2.006',
+        'PDL' => '2.105', # pdldoc_add
         'Alien::FreeImage' => '1.000',
   },
   META_MERGE   => {
@@ -46,9 +46,4 @@ WriteMakefile(
   },
 );
 
-sub MY::postamble {
-        my $postamble = pdlpp_postamble($package);
-        #hack: https://sourceforge.net/p/pdl/bugs/437/
-        $postamble =~ s/-e '.*?PDL::Doc::add_module.*?'/-e "exit if \$\$ENV{DESTDIR}; use PDL::Doc; eval { PDL::Doc::add_module(q{PDL::IO::Image}); }; "/s if $^O eq 'MSWin32';
-        return $postamble;
-}
+sub MY::postamble { pdlpp_postamble($package) }
